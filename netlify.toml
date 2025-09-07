@@ -1,0 +1,13 @@
+[functions]
+  directory = "netlify/functions"
+
+[[functions]]
+  path = "scheduler"
+  runtime = "python3.9"
+
+[[scheduled]]
+  path = "/scheduler"
+  schedule = "0 */12 * * *"
+
+[build]
+  command = "pip install -r requirements.txt -t netlify/functions/"
